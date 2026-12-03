@@ -2788,6 +2788,10 @@ QualType ASTContext::getVariableArrayDecayedType(QualType type) const {
                                   vat->getBracketsRange());
     break;
   }
+
+  case Type::AttributedLinAlgMatrix:
+  case Type::DependentAttributedLinAlgMatrix:
+    break;
   }
 
   // Apply the top-level qualifiers from the original.
@@ -4742,6 +4746,9 @@ QualType ASTContext::getFloatingTypeOfSizeWithinDomain(QualType Size,
   case FloatRank:      return FloatTy;
   case DoubleRank:     return DoubleTy;
   case LongDoubleRank: return LongDoubleTy;
+  case HalfFloatRank:
+  case Min16FloatRank:
+    break;
   }
   llvm_unreachable("getFloatingRank(): illegal value for rank");
 }
@@ -5581,6 +5588,7 @@ static char getObjCEncodingForPrimitiveKind(const ASTContext *C,
     case BuiltinType::LitFloat:
     case BuiltinType::Int8_4Packed:
     case BuiltinType::UInt8_4Packed:
+    case BuiltinType::LinAlgMatrix:
       llvm_unreachable("@encoding HLSL primitive type");
     // HLSL Change Ends
     }
@@ -6002,6 +6010,8 @@ void ASTContext::getObjCEncodingForTypeImpl(QualType T, std::string& S,
   case Type::KIND:
 #include "clang/AST/TypeNodes.def"
     llvm_unreachable("@encode for dependent type!");
+  case Type::AttributedLinAlgMatrix:
+    break;
   }
   llvm_unreachable("bad type kind!");
 }
@@ -7924,6 +7934,8 @@ QualType ASTContext::mergeTypes(QualType LHS, QualType RHS,
 
     return QualType();
   }
+  case Type::AttributedLinAlgMatrix:
+    break;
   }
 
   llvm_unreachable("Invalid Type::Class!");

@@ -2039,6 +2039,8 @@ private:
           (uint32_t)props.ShaderProps.AS.payloadSizeInBytes;
       return Builder.InsertRecord(info);
     } break;
+    default:
+      break;
     }
     return RDAT_NULL_REF;
   }
@@ -2339,6 +2341,8 @@ private:
         obj.GetRaytracingPipelineConfig1(
             info.RaytracingPipelineConfig1.MaxTraceRecursionDepth,
             info.RaytracingPipelineConfig1.Flags);
+        break;
+      case DXIL::SubobjectKind::NumKinds:
         break;
       }
       m_pSubobjectTable->Insert(info);

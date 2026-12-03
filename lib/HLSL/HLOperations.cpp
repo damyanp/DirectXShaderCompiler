@@ -307,6 +307,11 @@ llvm::StringRef GetHLOpcodeName(HLCastOpcode Op) {
     return "rowMatToColMat";
   case HLCastOpcode::HandleToResCast:
     return "handleToRes";
+  case HLCastOpcode::HandleToNodeOutputCast:
+  case HLCastOpcode::NodeOutputToHandleCast:
+  case HLCastOpcode::HandleToNodeRecordCast:
+  case HLCastOpcode::NodeRecordToHandleCast:
+    break;
   }
   return "";
 }
@@ -547,6 +552,11 @@ static AttributeSet GetHLFunctionAttributes(LLVMContext &C,
   case HLOpcodeGroup::NotHL:
   case HLOpcodeGroup::HLExtIntrinsic:
   case HLOpcodeGroup::HLSelect:
+  case HLOpcodeGroup::HLCreateNodeOutputHandle:
+  case HLOpcodeGroup::HLIndexNodeHandle:
+  case HLOpcodeGroup::HLCreateNodeInputRecordHandle:
+  case HLOpcodeGroup::HLAnnotateNodeHandle:
+  case HLOpcodeGroup::HLAnnotateNodeRecordHandle:
   case HLOpcodeGroup::NumOfHLOps:
     // No default attributes for these opcodes.
     break;

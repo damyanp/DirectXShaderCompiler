@@ -1084,6 +1084,8 @@ void DxbcConverter::ConvertSignature(SignatureHelper &SigHelper,
       SigHelper.m_DxbcSgvToSignatureElement[OperandRegType] = (unsigned)iElem;
       break;
     }
+    default:
+      break;
     }
 
     if (bUpdateRegMap) {
@@ -1112,6 +1114,8 @@ void DxbcConverter::ConvertSignature(SignatureHelper &SigHelper,
     case DXIL::SemanticInterpretationKind::NotInSig:
     case DXIL::SemanticInterpretationKind::Invalid:
       continue;
+    default:
+      break;
     }
     unique_ptr<DxilSignatureElement> pClone(new DxilSignatureElement(E));
     switch (I) {
@@ -1121,6 +1125,8 @@ void DxbcConverter::ConvertSignature(SignatureHelper &SigHelper,
       // these)
       pClone->SetStartRow(Semantic::kUndefinedRow);
       pClone->SetStartCol(Semantic::kUndefinedCol);
+      break;
+    default:
       break;
     }
     DxilSig.AppendElement(std::move(pClone));
@@ -1224,6 +1230,8 @@ AddDxilPipelineStateValidationToDXBC(DxilModule *pModule,
     }
     break;
   }
+  default:
+    break;
   }
 
   // Set resource binding information
@@ -2141,6 +2149,8 @@ void DxbcConverter::ConvertInstructions(
         case D3D10_SB_OPCODE_LABEL:
           bTerminateHullLoop = true;
           break;
+        default:
+          break;
         }
       }
 
@@ -2194,6 +2204,8 @@ void DxbcConverter::ConvertInstructions(
         case D3D10_SB_OPCODE_LABEL:
           bTerminateFunc = true;
           break;
+        default:
+          break;
         }
       }
 
@@ -2226,6 +2238,8 @@ void DxbcConverter::ConvertInstructions(
       case D3D10_SB_OPERAND_TYPE_OUTPUT_COVERAGE_MASK:
         DXASSERT_DXBC(O.m_WriteMask == 0);
         O.SetMask(D3D10_SB_OPERAND_4_COMPONENT_MASK_X);
+        break;
+      default:
         break;
       }
     }
@@ -5573,6 +5587,9 @@ void DxbcConverter::ConvertBinary(Instruction::BinaryOps OpCode,
     case Instruction::AShr:
     case Instruction::LShr:
       pVal2 = m_pBuilder->CreateAnd(pVal2, 0x0000001F);
+      break;
+    default:
+      break;
     }
 
     Out[c] = m_pBuilder->CreateBinOp(OpCode, In1[c], pVal2);
@@ -5853,6 +5870,8 @@ static Value *SafeConvertCast(IRBuilder<> &Builder, Value *pSrc, Type *pDstType,
     case CompType::Kind::F64:
       pResult = Builder.CreateFPExt(pSrc, pDstType);
       break;
+    default:
+      break;
     }
     break;
 
@@ -5861,6 +5880,8 @@ static Value *SafeConvertCast(IRBuilder<> &Builder, Value *pSrc, Type *pDstType,
     case CompType::Kind::F32:
     case CompType::Kind::F64:
       pResult = Builder.CreateSIToFP(pSrc, pDstType);
+      break;
+    default:
       break;
     }
     break;
@@ -5871,6 +5892,8 @@ static Value *SafeConvertCast(IRBuilder<> &Builder, Value *pSrc, Type *pDstType,
     case CompType::Kind::F64:
       pResult = Builder.CreateUIToFP(pSrc, pDstType);
       break;
+    default:
+      break;
     }
     break;
 
@@ -5880,7 +5903,11 @@ static Value *SafeConvertCast(IRBuilder<> &Builder, Value *pSrc, Type *pDstType,
     case CompType::Kind::F64:
       pResult = Builder.CreateFPExt(pSrc, pDstType);
       break;
+    default:
+      break;
     }
+    break;
+  default:
     break;
   }
 
@@ -5917,6 +5944,8 @@ static Value *SafeConvertCast(IRBuilder<> &Builder, Value *pSrc, Type *pDstType,
           break;
         case CompType::Kind::U32:
           API = bSrcNegative ? APInt::getNullValue(32) : APInt::getMaxValue(32);
+          break;
+        default:
           break;
         }
       }
@@ -7001,6 +7030,8 @@ void DxbcConverter::LoadOperand(OperandValue &SrcVal,
     case D3D11_SB_OPERAND_TYPE_INPUT_THREAD_ID_IN_GROUP:
       OpCode = OP::OpCode::ThreadIdInGroup;
       break;
+    default:
+      break;
     }
     CompType DxbcValueType = CompType::Kind::I32;
     Type *pDxbcValueType = DxbcValueType.GetLLVMType(m_Ctx);
@@ -7174,6 +7205,8 @@ void DxbcConverter::LoadOperand(OperandValue &SrcVal,
       break;
     case D3D11_SB_OPERAND_TYPE_INNER_COVERAGE:
       OpCode = OP::OpCode::InnerCoverage;
+      break;
+    default:
       break;
     }
     CompType DxbcValueType = CompType::Kind::I32;
@@ -7841,6 +7874,8 @@ Value *DxbcConverter::CreateBitCast(Value *pValue, const CompType &SrcType,
     case CompType::Kind::F16:
       OpCode = OP::OpCode::BitcastI16toF16;
       break;
+    default:
+      break;
     }
     break;
 
@@ -7848,6 +7883,8 @@ Value *DxbcConverter::CreateBitCast(Value *pValue, const CompType &SrcType,
     switch (DstType.GetKind()) {
     case CompType::Kind::F32:
       OpCode = OP::OpCode::BitcastI32toF32;
+      break;
+    default:
       break;
     }
     break;
@@ -7857,6 +7894,8 @@ Value *DxbcConverter::CreateBitCast(Value *pValue, const CompType &SrcType,
     case CompType::Kind::F64:
       OpCode = OP::OpCode::BitcastI64toF64;
       break;
+    default:
+      break;
     }
     break;
 
@@ -7864,6 +7903,8 @@ Value *DxbcConverter::CreateBitCast(Value *pValue, const CompType &SrcType,
     switch (DstType.GetKind()) {
     case CompType::Kind::I16:
       OpCode = OP::OpCode::BitcastF16toI16;
+      break;
+    default:
       break;
     }
     break;
@@ -7873,6 +7914,8 @@ Value *DxbcConverter::CreateBitCast(Value *pValue, const CompType &SrcType,
     case CompType::Kind::I32:
       OpCode = OP::OpCode::BitcastF32toI32;
       break;
+    default:
+      break;
     }
     break;
 
@@ -7881,7 +7924,11 @@ Value *DxbcConverter::CreateBitCast(Value *pValue, const CompType &SrcType,
     case CompType::Kind::I64:
       OpCode = OP::OpCode::BitcastF64toI64;
       break;
+    default:
+      break;
     }
+    break;
+  default:
     break;
   }
 
@@ -8142,6 +8189,8 @@ DxbcConverter::Scope &DxbcConverter::ScopeStack::Push(enum Scope::Kind Kind,
     break;
   case Scope::HullLoop:
     S.NameIndex = m_HullLoopCount++;
+    break;
+  case Scope::LastKind:
     break;
   }
   m_Scopes.emplace_back(S);

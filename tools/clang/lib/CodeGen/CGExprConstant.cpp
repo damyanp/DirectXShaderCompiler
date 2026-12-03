@@ -948,7 +948,14 @@ public:
       llvm_unreachable("Invalid cast target");
       return nullptr;
     }
-    // HLSL Change Ends.
+    case CK_HLSLDerivedToBase:
+    case CK_HLSLMatrixToVectorCast:
+    case CK_HLSLVectorToMatrixCast:
+    case CK_Invalid:
+    case CK_VK_BufferPointerToIntegral:
+    case CK_VK_IntegralToBufferPointer:
+      break;
+      // HLSL Change Ends.
     }
     llvm_unreachable("Invalid CastKind");
   }

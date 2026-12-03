@@ -4089,6 +4089,8 @@ private:
         case AR_OBJECT_RAYTRACING_PIPELINE_CONFIG1:
           recordDecl = CreateSubobjectRaytracingPipelineConfig1(*m_context);
           break;
+        default:
+          break;
         }
       } else if (kind == AR_OBJECT_CONSTANT_BUFFER) {
         recordDecl = DeclareConstantBufferViewType(*m_context, Attr);
@@ -8480,6 +8482,8 @@ bool HLSLExternalSource::IsPromotion(ArBasicKind leftKind,
     default:
       return false; // No other type is a promotion.
     }
+    break;
+  default:
     break;
   }
 
@@ -13195,6 +13199,8 @@ void DiagnoseEntryAttrAllowedOnStage(clang::Sema *self,
         }
         break;
       }
+      default:
+        break;
       }
     }
   }
@@ -17900,6 +17906,8 @@ void WarnOnEntryAttrWithoutShaderAttr(Sema &S, FunctionDecl *FD) {
       S.Diag(A->getLocation(),
              diag::warn_hlsl_entry_attribute_without_shader_attribute)
           << A->getSpelling();
+      break;
+    default:
       break;
     }
   }

@@ -1882,12 +1882,16 @@ inline HRESULT D3DX12SerializeVersionedRootSignature(
       }
       return hr;
     }
+    default:
+      break;
     }
     break;
 
   case D3D_ROOT_SIGNATURE_VERSION_1_1:
     return D3D12SerializeVersionedRootSignature(pRootSignatureDesc, ppBlob,
                                                 ppErrorBlob);
+  default:
+    break;
   }
 
   return E_INVALIDARG;

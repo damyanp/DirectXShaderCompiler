@@ -619,6 +619,8 @@ void USRGenerator::VisitType(QualType T) {
           c = '?'; break;
         case BuiltinType::UInt8_4Packed:
           c = '?'; break;
+        case BuiltinType::LinAlgMatrix:
+          break;
           // HLSL Change Ends
         case BuiltinType::NullPtr:
           c = 'n'; break;

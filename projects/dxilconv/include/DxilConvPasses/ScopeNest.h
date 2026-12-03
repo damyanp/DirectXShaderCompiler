@@ -87,6 +87,8 @@ struct ScopeNestEvent {
     case Type::If_Begin:
       return "If_Begin";
       return true;
+    default:
+      break;
     }
     return false;
   }
@@ -98,6 +100,8 @@ struct ScopeNestEvent {
     case Type::Loop_End:
     case Type::TopLevel_End:
       return true;
+    default:
+      break;
     }
     return false;
   }

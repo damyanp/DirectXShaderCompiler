@@ -446,6 +446,9 @@ void CShaderCodeParser::ParseOperand(COperandBase *pOperand) {
   case D3D10_SB_OPERAND_4_COMPONENT:
     NumComponents = 4;
     break;
+  case D3D10_SB_OPERAND_0_COMPONENT:
+  case D3D10_SB_OPERAND_N_COMPONENT:
+    break;
   }
 
   switch (pOperand->m_Type) {
@@ -516,6 +519,8 @@ void CShaderCodeParser::ParseOperand(COperandBase *pOperand) {
     for (UINT i = 0; i < NumComponents; i++) {
       pOperand->m_Value[i] = *m_pCurrentToken++;
     }
+    break;
+  default:
     break;
   }
 
@@ -597,6 +602,8 @@ void CShaderCodeParser::ParseInstruction(CInstruction *pInstruction) {
               DECODE_D3D11_SB_EXTENDED_RESOURCE_RETURN_TYPE(Token, j);
         }
       } break;
+      case D3D10_SB_EXTENDED_OPCODE_EMPTY:
+        break;
       }
       if (!bExtended) {
         break;
@@ -688,6 +695,11 @@ void CShaderCodeParser::ParseInstruction(CInstruction *pInstruction) {
           pInstruction->m_CustomData.DataSizeInBytes - 1) = '\0';
         break;
       }
+      case D3D10_SB_CUSTOMDATA_DEBUGINFO:
+      case D3D10_SB_CUSTOMDATA_OPAQUE:
+      case D3D10_SB_CUSTOMDATA_DCL_IMMEDIATE_CONSTANT_BUFFER:
+      case D3D11_SB_CUSTOMDATA_SHADER_CLIP_PLANE_CONSTANT_MAPPINGS_FOR_DX9:
+        break;
       }
     }
     break;
@@ -1261,6 +1273,8 @@ void CShaderAsm::EmitInstruction(const CInstruction &instruction) {
              ? D3D11_SB_SYNC_UNORDERED_ACCESS_VIEW_MEMORY_GROUP
              : 0));
     break;
+  default:
+    break;
   };
   OpCode |= ENCODE_D3D10_SB_INSTRUCTION_SATURATE(instruction.m_bSaturate);
   OpCode |=
@@ -1293,6 +1307,8 @@ void CShaderAsm::EmitInstruction(const CInstruction &instruction) {
             instruction.m_ResourceReturnTypeEx[j], j);
       }
     } break;
+    case D3D10_SB_EXTENDED_OPCODE_EMPTY:
+      break;
     }
     Extended |= ENCODE_D3D10_SB_OPCODE_EXTENDED(
         (i + 1 < instruction.m_ExtendedOpCodeCount) ? true : false);

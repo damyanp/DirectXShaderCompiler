@@ -194,6 +194,8 @@ bool HasHLSLMatOrientation(clang::QualType type, bool *pIsRowMajor) {
       if (pIsRowMajor)
         *pIsRowMajor = false;
       return true;
+    default:
+      break;
     }
     AT = AT->getLocallyUnqualifiedSingleStepDesugaredType()
              ->getAs<AttributedType>();
@@ -231,6 +233,8 @@ bool IsHLSLMinPrecision(clang::QualType Ty) {
     case clang::BuiltinType::Min16Float:
     case clang::BuiltinType::Min10Float:
       return true;
+    default:
+      break;
     }
   }
 
@@ -258,6 +262,8 @@ bool HasHLSLUNormSNorm(clang::QualType type, bool *pIsSNorm) {
         if (pIsSNorm)
           *pIsSNorm = false;
         return true;
+      default:
+        break;
       }
       AT = AT->getLocallyUnqualifiedSingleStepDesugaredType()
                ->getAs<AttributedType>();
@@ -276,6 +282,8 @@ bool HasHLSLGloballyCoherent(clang::QualType type) {
     switch (kind) {
     case AttributedType::attr_hlsl_globallycoherent:
       return true;
+    default:
+      break;
     }
     AT = AT->getLocallyUnqualifiedSingleStepDesugaredType()
              ->getAs<AttributedType>();

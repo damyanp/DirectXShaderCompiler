@@ -5370,6 +5370,9 @@ Value *SROA_Parameter_HLSL::castArgumentIfRequired(
             static_cast<HLMatLoadStoreOpcode>(GetHLOpcode(CI));
         Type *opcodeTy = Builder.getInt32Ty();
         switch (opcode) {
+        case HLMatLoadStoreOpcode::ColMatLoad:
+        case HLMatLoadStoreOpcode::ColMatStore:
+          break;
         case HLMatLoadStoreOpcode::RowMatLoad: {
           // Update matrix function opcode to col major version.
           Value *rowOpArg = ConstantInt::get(

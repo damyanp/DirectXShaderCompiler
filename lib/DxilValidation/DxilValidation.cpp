@@ -6368,6 +6368,8 @@ static void ValidateEntrySignatures(ValidationContext &ValCtx,
             (unsigned)std::min(DL.getTypeAllocSize(Ty), (uint64_t)UINT_MAX);
       }
       break;
+    default:
+      break;
     }
     if (Props.ShaderProps.Ray.payloadSizeInBytes < PayloadSize) {
       ValCtx.EmitFnFormatError(
@@ -6937,6 +6939,7 @@ static void ValidateWaveSize(ValidationContext &ValCtx,
 
   switch (WaveSize.Validate()) {
   case hlsl::DxilWaveSize::ValidationResult::Success:
+  case hlsl::DxilWaveSize::ValidationResult::NoRangeOrMin:
     break;
   case hlsl::DxilWaveSize::ValidationResult::InvalidMin:
     ValCtx.EmitFnFormatError(F, ValidationRule::SmWaveSizeValue,

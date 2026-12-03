@@ -246,6 +246,7 @@ bool TypePrinter::canPrefixQualifiers(const Type *T,
     case Type::Paren:
     case Type::Attributed:
     case Type::AttributedLinAlgMatrix: // HLSL Change
+    case Type::DependentAttributedLinAlgMatrix: // HLSL Change
     case Type::PackExpansion:
     case Type::SubstTemplateTypeParm:
       CanPrefixQualifiers = false;

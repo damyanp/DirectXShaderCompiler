@@ -83,6 +83,8 @@ bool LoadSubobjectsFromRDAT(DxilSubobjects &subobjects,
             reader.getRaytracingPipelineConfig1().getMaxTraceRecursionDepth(),
             reader.getRaytracingPipelineConfig1().getFlags());
         break;
+      case DXIL::SubobjectKind::NumKinds:
+        break;
       }
     } catch (hlsl::Exception &) {
       result = false;

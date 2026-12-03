@@ -273,6 +273,8 @@ void hlsl::SetShaderProps(PSVRuntimeInfo0 *pInfo, const DxilModule &DM) {
     pInfo->AS.PayloadSizeInBytes = DM.GetPayloadSizeInBytes();
     break;
   }
+  default:
+    break;
   }
 }
 
@@ -422,6 +424,8 @@ void PSVResourceBindInfo1::Print(raw_ostream &OS) const {
     break;
   case PSVResourceKind::TextureCubeArray:
     OS << "  ResKind: TextureCubeArray\n";
+    break;
+  case PSVResourceKind::NumEntries:
     break;
   }
   if (ResFlags == 0) {
@@ -875,6 +879,13 @@ void hlsl::PrintPSVRuntimeInfo(llvm::raw_ostream &OS, PSVRuntimeInfo0 *pInfo0,
     }
     break;
   case PSVShaderKind::Library:
+  case PSVShaderKind::RayGeneration:
+  case PSVShaderKind::Intersection:
+  case PSVShaderKind::AnyHit:
+  case PSVShaderKind::ClosestHit:
+  case PSVShaderKind::Miss:
+  case PSVShaderKind::Callable:
+  case PSVShaderKind::Node:
   case PSVShaderKind::Invalid:
     // Nothing to print for these shader kinds.
     break;

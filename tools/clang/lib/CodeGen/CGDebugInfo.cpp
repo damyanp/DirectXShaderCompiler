@@ -520,6 +520,12 @@ llvm::DIType *CGDebugInfo::CreateType(const BuiltinType *BT) {
   case BuiltinType::LitFloat:
     Encoding = llvm::dwarf::DW_ATE_float;
     break;
+  // HLSL Change Begin
+  // FIXME: LinAlg matrices are opaque handles, not scalars; see #9183.
+  case BuiltinType::LinAlgMatrix:
+    Encoding = llvm::dwarf::DW_ATE_unsigned;
+    break;
+    // HLSL Change End
   }
 
   switch (BT->getKind()) {
@@ -2298,6 +2304,7 @@ llvm::DIType *CGDebugInfo::CreateTypeNode(QualType Ty, llvm::DIFile *Unit) {
 
   case Type::Auto:
   case Type::Attributed:
+  case Type::AttributedLinAlgMatrix: // HLSL Change
   case Type::Elaborated:
   case Type::Paren:
   case Type::SubstTemplateTypeParm:

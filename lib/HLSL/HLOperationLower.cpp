@@ -10080,6 +10080,8 @@ void TranslateHLBuiltinOperation(Function *F, HLOperationLowerHelper &helper,
             CI->replaceAllUsesWith(vecVal);
             CI->eraseFromParent();
           } break;
+          default:
+            break;
           }
         }
       }

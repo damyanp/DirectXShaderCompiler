@@ -107,6 +107,8 @@ bool areFormatAndTypeCompatible(spv::ImageFormat format, QualType sampledType) {
   case spv::ImageFormat::R64ui:
     // unsigned 64-bit int
     return builtinType->getKind() == BuiltinType::ULongLong;
+  default:
+    break;
   }
 
   return true;
@@ -4275,6 +4277,8 @@ SpirvVariable *DeclResultIdMapper::getBuiltinVar(spv::BuiltIn builtIn,
   case spv::BuiltIn::SubgroupSize:
   case spv::BuiltIn::SubgroupLocalInvocationId:
     needsLegalization = true;
+    break;
+  default:
     break;
   }
 

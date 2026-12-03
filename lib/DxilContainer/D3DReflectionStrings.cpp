@@ -352,7 +352,8 @@ LPCSTR ToString(D3D_TESSELLATOR_DOMAIN TessellatorDomain) {
 #endif
 
 LPCSTR ToString(D3D_SHADER_VARIABLE_CLASS Class) {
-  switch (Class) {
+  // D3D_SVC_BIT_FIELD may not be an enumerator of D3D_SHADER_VARIABLE_CLASS.
+  switch (static_cast<int>(Class)) {
   case D3D_SVC_SCALAR:
     return "D3D_SVC_SCALAR";
   case D3D_SVC_VECTOR:
@@ -529,6 +530,8 @@ LPCSTR ToString(D3D_SHADER_VARIABLE_FLAGS Flag) {
     return "D3D_SVF_INTERFACE_POINTER";
   case D3D_SVF_INTERFACE_PARAMETER:
     return "D3D_SVF_INTERFACE_PARAMETER";
+  default:
+    break;
   }
   return nullptr;
 }
@@ -547,6 +550,8 @@ LPCSTR ToString(D3D_SHADER_INPUT_FLAGS Flag) {
     return "D3D_SIF_TEXTURE_COMPONENTS";
   case D3D_SIF_UNUSED:
     return "D3D_SIF_UNUSED";
+  default:
+    break;
   }
   return nullptr;
 }
@@ -555,6 +560,8 @@ LPCSTR ToString(D3D_SHADER_CBUFFER_FLAGS Flag) {
   switch (Flag) {
   case D3D_CBF_USERPACKED:
     return "D3D_CBF_USERPACKED";
+  default:
+    break;
   }
   return nullptr;
 }
@@ -565,6 +572,8 @@ LPCSTR ToString(D3D_PARAMETER_FLAGS Flag) {
     return "D3D_PF_IN";
   case D3D_PF_OUT:
     return "D3D_PF_OUT";
+  default:
+    break;
   }
   return nullptr;
 }
@@ -648,6 +657,8 @@ LPCSTR ToString(D3D_REGISTER_COMPONENT_TYPE CompTy) {
     return "D3D_REGISTER_COMPONENT_SINT32";
   case D3D_REGISTER_COMPONENT_FLOAT32:
     return "D3D_REGISTER_COMPONENT_FLOAT32";
+  default:
+    break;
   }
   return nullptr;
 }

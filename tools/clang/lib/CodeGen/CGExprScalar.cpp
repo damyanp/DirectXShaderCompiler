@@ -1856,7 +1856,12 @@ Value *ScalarExprEmitter::VisitCastExpr(CastExpr *CE) {
     return EmitIntToBoolConversion(Visit(E));
   case CK_HLSLCC_FloatingToBoolean:
     return EmitFloatToBoolConversion(Visit(E));
-  // HLSL Change Ends
+  case CK_HLSLDerivedToBase:
+  case CK_Invalid:
+  case CK_VK_BufferPointerToIntegral:
+  case CK_VK_IntegralToBufferPointer:
+    break;
+    // HLSL Change Ends
   }
 
   llvm_unreachable("unknown scalar cast");

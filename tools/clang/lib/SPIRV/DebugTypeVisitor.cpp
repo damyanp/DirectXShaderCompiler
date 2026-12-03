@@ -430,6 +430,15 @@ SpirvDebugType *DebugTypeVisitor::lowerToDebugType(const SpirvType *spirvType) {
     debugType = lowerToDebugTypeComposite(spirvType);
     break;
   }
+  case SpirvType::TK_Void:
+  case SpirvType::TK_SampledImage:
+  case SpirvType::TK_ForwardPointer:
+  case SpirvType::TK_SpirvIntrinsicType:
+  case SpirvType::TK_HybridStruct:
+  case SpirvType::TK_HybridPointer:
+  case SpirvType::TK_HybridSampledImage:
+  case SpirvType::TK_HybridFunction:
+    break;
   }
 
   if (!debugType) {

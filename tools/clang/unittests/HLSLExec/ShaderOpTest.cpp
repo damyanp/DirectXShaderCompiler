@@ -2167,6 +2167,8 @@ void ShaderOpParser::ParseDescriptor(IXmlReader *pReader,
       CHECK_HR(
           ReadAttrUINT(pReader, L"WSize", &pDesc->UavDesc.Texture3D.WSize));
       break;
+    default:
+      break;
     }
   } else if (isCBV) {
   } else if (isSAMPLER) {

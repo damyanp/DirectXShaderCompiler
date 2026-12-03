@@ -673,6 +673,8 @@ bool ScopeNestedCFG::IsAcyclicRegionTerminator(const BasicBlock *pNode) {
   case BranchKind::LoopContinue:
   case BranchKind::LoopBackEdge:
     return true;
+  default:
+    break;
   }
 
   return false;

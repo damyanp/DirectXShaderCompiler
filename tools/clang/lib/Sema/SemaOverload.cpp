@@ -5168,6 +5168,13 @@ static bool CheckConvertedConstantConversions(Sema &S,
     llvm_unreachable("found a third conversion kind in Second");
 
   case ICK_Num_Conversion_Kinds:
+  // HLSL Change Begin
+  case ICK_HLSL_Derived_To_Base:
+  case ICK_HLSLVector_Conversion:
+  case ICK_HLSLVector_Scalar:
+  case ICK_HLSLVector_Splat:
+  case ICK_HLSLVector_Truncation:
+    // HLSL Change End
     break;
   }
 

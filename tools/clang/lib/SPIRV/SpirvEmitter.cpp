@@ -11219,6 +11219,8 @@ SpirvInstruction *SpirvEmitter::processDerivativeIntrinsic(
   case hlsl::IntrinsicOp::IOP_ddy_fine:
     opcode = spv::Op::OpDPdyFine;
     break;
+  default:
+    break;
   };
 
   SpirvInstruction *result =

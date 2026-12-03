@@ -594,6 +594,8 @@ void TranslateHLCastHandleToRes(Function *F, hlsl::OP &hlslOP,
         }
       }
     } break;
+    default:
+      break;
     }
     if (CI->user_empty()) {
       CI->eraseFromParent();

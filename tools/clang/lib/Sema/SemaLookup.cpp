@@ -2469,6 +2469,9 @@ addAssociatedClassesAndNamespaces(AssociatedLookup &Result, QualType Ty) {
     case Type::Atomic:
       T = cast<AtomicType>(T)->getValueType().getTypePtr();
       continue;
+
+    case Type::AttributedLinAlgMatrix:
+      break;
     }
 
     if (Queue.empty())

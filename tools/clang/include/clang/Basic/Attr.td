@@ -1164,6 +1164,8 @@ def HLSLNodeObject : InheritableAttr {
         return GroupNodeOutputRecords;
       case hlsl::DXIL::NodeIOKind::ThreadNodeOutputRecords:
         return ThreadNodeOutputRecords;
+      case hlsl::DXIL::NodeIOKind::Invalid:
+        break;
       }
       llvm_unreachable("all cases exhausted");
     }

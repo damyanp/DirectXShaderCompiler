@@ -1768,6 +1768,8 @@ static bool verifyComponentBuffer(ComponentType CompType, const void *Actual,
                             std::get<std::vector<HLSLHalf_t>>(Expected).data(),
                             NumElements, Verbose);
   }
+  default:
+    break;
   }
   return false;
 }
@@ -1805,6 +1807,8 @@ static bool fillInputBuffer(LPCSTR Name, std::vector<BYTE> &Data,
       Ptr[I] = HLSLHalf_t(static_cast<float>(Value));
       break;
     }
+    default:
+      break;
     }
   }
 

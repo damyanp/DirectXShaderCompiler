@@ -747,6 +747,8 @@ private:
         IFR(pProgramHeaderBlob.QueryInterface(ppDebugProgramBlob));
 
       } break; // hlsl::DFCC_ShaderDebugInfoDXIL
+      default:
+        break;
       }        // switch (four_cc)
     }          // For each part
 

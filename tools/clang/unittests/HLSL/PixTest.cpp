@@ -3345,6 +3345,8 @@ void MyMiss(inout MyPayload payload)
       DeleteRootSignature(rootSignature);
       break;
     }
+    default:
+      break;
     }
   }
   VERIFY_IS_TRUE(foundGlobalRS);
@@ -3398,6 +3400,11 @@ float4 main(int i : A, float j : B) : SV_TARGET
                        static_cast<uint32_t>(-2));
       VERIFY_ARE_EQUAL(param->Descriptor.ShaderRegister, 0u);
       foundGlobalRS = true;
+      break;
+    case hlsl::DxilRootParameterType::DescriptorTable:
+    case hlsl::DxilRootParameterType::Constants32Bit:
+    case hlsl::DxilRootParameterType::CBV:
+    case hlsl::DxilRootParameterType::SRV:
       break;
     }
   }

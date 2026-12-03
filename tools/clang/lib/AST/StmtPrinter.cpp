@@ -1292,6 +1292,8 @@ void StmtPrinter::VisitUnaryExprOrTypeTraitExpr(UnaryExprOrTypeTraitExpr *Node){
   case UETT_OpenMPRequiredSimdAlign:
     OS << "__builtin_omp_required_simd_align";
     break;
+  case UETT_ArrayLength:
+    break;
   }
   if (Node->isArgumentType()) {
     OS << '(';

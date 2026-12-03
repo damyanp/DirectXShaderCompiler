@@ -350,6 +350,8 @@ int main(int argc, const char **argv) {
                                    &pOutputText));
       PrintOptOutput(outFileName, pOutputModule, pOutputText);
       break;
+    case ProgramAction::PrintHelp:
+      break;
     }
   } catch (const ::hlsl::Exception &hlslException) {
     try {

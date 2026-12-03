@@ -385,6 +385,8 @@ D3D10_SB_OPERAND_TYPE GetOperandRegType(Semantic::Kind Kind, bool IsOutput) {
     return D3D11_SB_OPERAND_TYPE_OUTPUT_DEPTH_GREATER_EQUAL;
   case Semantic::Kind::StencilRef:
     return D3D11_SB_OPERAND_TYPE_OUTPUT_STENCIL_REF;
+  default:
+    break;
   }
   DXASSERT(false, "otherwise the caller passed wrong semantic type");
   return D3D10_SB_OPERAND_TYPE_TEMP;
@@ -447,6 +449,8 @@ BYTE GetNumResCoords(DxilResource::Kind ResKind) {
     return 1;
   case DxilResource::Kind::RawBuffer:
     return 1;
+  default:
+    break;
   }
   DXASSERT(false, "otherwise the caller did not pass correct resource kind");
   return 0;
@@ -476,6 +480,8 @@ BYTE GetNumResOffsets(DxilResource::Kind ResKind) {
     return 0;
   case DxilResource::Kind::RawBuffer:
     return 0;
+  default:
+    break;
   }
   DXASSERT(false, "otherwise the caller did not pass correct resource kind");
   return 0;
@@ -489,6 +495,8 @@ CompType GetCompType(D3D_REGISTER_COMPONENT_TYPE CompTy) {
     return CompType::getI32();
   case D3D_REGISTER_COMPONENT_UINT32:
     return CompType::getU32();
+  default:
+    break;
   }
   DXASSERT(false, "incorrect component type value");
   return CompType();
@@ -505,6 +513,9 @@ CompType GetCompTypeWithMinPrec(D3D_REGISTER_COMPONENT_TYPE BaseCompTy,
       LLVM_FALLTHROUGH;
     case D3D11_SB_OPERAND_MIN_PRECISION_FLOAT_2_8:
       return CompType::getF16();
+    case D3D11_SB_OPERAND_MIN_PRECISION_SINT_16:
+    case D3D11_SB_OPERAND_MIN_PRECISION_UINT_16:
+      break;
     }
     break;
   case D3D_REGISTER_COMPONENT_SINT32:
@@ -515,6 +526,9 @@ CompType GetCompTypeWithMinPrec(D3D_REGISTER_COMPONENT_TYPE BaseCompTy,
       return CompType::getI16();
     case D3D11_SB_OPERAND_MIN_PRECISION_UINT_16:
       return CompType::getU16();
+    case D3D11_SB_OPERAND_MIN_PRECISION_FLOAT_16:
+    case D3D11_SB_OPERAND_MIN_PRECISION_FLOAT_2_8:
+      break;
     }
     break;
   case D3D_REGISTER_COMPONENT_UINT32:
@@ -525,7 +539,12 @@ CompType GetCompTypeWithMinPrec(D3D_REGISTER_COMPONENT_TYPE BaseCompTy,
       return CompType::getI16();
     case D3D11_SB_OPERAND_MIN_PRECISION_UINT_16:
       return CompType::getU16();
+    case D3D11_SB_OPERAND_MIN_PRECISION_FLOAT_16:
+    case D3D11_SB_OPERAND_MIN_PRECISION_FLOAT_2_8:
+      break;
     }
+    break;
+  default:
     break;
   }
   DXASSERT(false, "otherwise incorrect combination of type and min-precision");
@@ -543,6 +562,9 @@ CompType GetCompTypeWithMinPrec(CompType BaseCompTy,
       LLVM_FALLTHROUGH;
     case D3D11_SB_OPERAND_MIN_PRECISION_FLOAT_2_8:
       return CompType::getF16();
+    case D3D11_SB_OPERAND_MIN_PRECISION_SINT_16:
+    case D3D11_SB_OPERAND_MIN_PRECISION_UINT_16:
+      break;
     }
     break;
   case CompType::Kind::I32:
@@ -553,6 +575,9 @@ CompType GetCompTypeWithMinPrec(CompType BaseCompTy,
       return CompType::getI16();
     case D3D11_SB_OPERAND_MIN_PRECISION_UINT_16:
       return CompType::getU16();
+    case D3D11_SB_OPERAND_MIN_PRECISION_FLOAT_16:
+    case D3D11_SB_OPERAND_MIN_PRECISION_FLOAT_2_8:
+      break;
     }
     break;
   case CompType::Kind::U32:
@@ -563,10 +588,15 @@ CompType GetCompTypeWithMinPrec(CompType BaseCompTy,
       return CompType::getI16();
     case D3D11_SB_OPERAND_MIN_PRECISION_UINT_16:
       return CompType::getU16();
+    case D3D11_SB_OPERAND_MIN_PRECISION_FLOAT_16:
+    case D3D11_SB_OPERAND_MIN_PRECISION_FLOAT_2_8:
+      break;
     }
     break;
   case CompType::Kind::F64:
     return CompType::getF64();
+  default:
+    break;
   }
   DXASSERT(false, "otherwise incorrect combination of type and min-precision");
   return CompType();
@@ -794,6 +824,8 @@ bool AtomicBinOpHasReturn(D3D10_SB_OPCODE_TYPE DxbcOpCode) {
   case D3D11_SB_OPCODE_IMM_ATOMIC_UMIN:
   case D3D11_SB_OPCODE_IMM_ATOMIC_CMP_EXCH:
     return true;
+  default:
+    break;
   }
 
   DXASSERT(false, "otherwise the caller did not pass the right OpCode");
@@ -824,6 +856,8 @@ bool IsCompareExchAtomicBinOp(D3D10_SB_OPCODE_TYPE DxbcOpCode) {
   case D3D11_SB_OPCODE_IMM_ATOMIC_UMAX:
   case D3D11_SB_OPCODE_IMM_ATOMIC_UMIN:
     return false;
+  default:
+    break;
   }
 
   DXASSERT(false, "otherwise the caller did not pass the right OpCode");
@@ -848,6 +882,8 @@ bool HasFeedback(D3D10_SB_OPCODE_TYPE OpCode) {
   case D3DWDDM1_3_SB_OPCODE_SAMPLE_D_CLAMP_FEEDBACK:
   case D3DWDDM1_3_SB_OPCODE_SAMPLE_C_CLAMP_FEEDBACK:
     return true;
+  default:
+    break;
   }
   return false;
 }
@@ -919,6 +955,8 @@ unsigned GetResourceSlot(D3D10_SB_OPCODE_TYPE OpCode) {
   case D3DWDDM1_3_SB_OPCODE_GATHER4_PO_FEEDBACK:
   case D3DWDDM1_3_SB_OPCODE_GATHER4_PO_C_FEEDBACK:
     return 4;
+  default:
+    break;
   }
 
   DXASSERT_NOMSG(false);

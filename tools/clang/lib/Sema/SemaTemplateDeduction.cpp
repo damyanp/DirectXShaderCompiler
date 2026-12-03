@@ -1646,6 +1646,10 @@ DeduceTemplateArgumentsByTypeMatch(Sema &S,
     case Type::PackExpansion:
       // No template argument deduction for these types
       return Sema::TDK_Success;
+
+    case Type::AttributedLinAlgMatrix:
+    case Type::DependentAttributedLinAlgMatrix:
+      break;
   }
 
   llvm_unreachable("Invalid Type Class!");
@@ -4969,6 +4973,10 @@ MarkUsedTemplateParameters(ASTContext &Ctx, QualType T,
 #define DEPENDENT_TYPE(Class, Base)
 #define NON_CANONICAL_TYPE(Class, Base) case Type::Class:
 #include "clang/AST/TypeNodes.def"
+    break;
+
+  case Type::AttributedLinAlgMatrix:
+  case Type::DependentAttributedLinAlgMatrix:
     break;
   }
 }

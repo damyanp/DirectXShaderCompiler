@@ -1567,6 +1567,8 @@ bool CastExpr::CastConsistency() const {
   CheckNoBasePath:
     assert(path_empty() && "Cast kind should not have a base path!");
     break;
+  default:
+    break;
   }
   return true;
 }
@@ -1721,6 +1723,8 @@ const char *CastExpr::getCastKindName() const {
   case CK_VK_IntegralToBufferPointer:
     return "VK_IntegralToBufferPointer";
     // HLSL Change Ends
+  case CK_Invalid:
+    break;
   }
 
   llvm_unreachable("Unhandled cast kind!");

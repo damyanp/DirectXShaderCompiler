@@ -102,6 +102,13 @@ static FrontendAction *CreateFrontendBaseAction(CompilerInstance &CI) {
   case RunAnalysis:            Action = "RunAnalysis"; break;
 #endif
   case RunPreprocessorOnly:    return new PreprocessOnlyAction();
+  // HLSL Change Begin - no support for modules or PCH
+  case GenerateModule:
+  case GeneratePCH:
+  case ModuleFileInfo:
+  case VerifyPCH:
+    break;
+    // HLSL Change End
   }
 
 #if !defined(CLANG_ENABLE_ARCMT) || !defined(CLANG_ENABLE_STATIC_ANALYZER) \

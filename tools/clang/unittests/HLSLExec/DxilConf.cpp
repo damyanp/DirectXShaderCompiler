@@ -1254,6 +1254,8 @@ public:
       srvDesc.Texture2D.PlaneSlice = 0;
       srvDesc.Texture2D.ResourceMinLODClamp = 0;
       break;
+    default:
+      break;
     }
     pDevice->CreateShaderResourceView(pResource, &srvDesc, baseHandle);
     baseHandle.Offset(descriptorSize);
@@ -4178,6 +4180,8 @@ TEST_F(DxilConfTest, ATOProgOffset) {
         pShaderOp->MS = pShaderOp->GetString("MS67");
         pShaderOp->AS = pShaderOp->GetString("AS67");
       }
+      break;
+    default:
       break;
     }
 

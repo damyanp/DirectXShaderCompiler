@@ -648,6 +648,8 @@ static const char *SubobjectKindToString(DXIL::SubobjectKind kind) {
     return "HitGroup";
   case DXIL::SubobjectKind::RaytracingPipelineConfig1:
     return "RaytracingPipelineConfig1";
+  case DXIL::SubobjectKind::NumKinds:
+    break;
   }
   return "<invalid kind>";
 }
@@ -660,6 +662,9 @@ static const char *FlagToString(DXIL::StateObjectFlags Flag) {
     return "STATE_OBJECT_FLAG_ALLOW_EXTERNAL_DEPENDENCIES_ON_LOCAL_DEFINITIONS";
   case DXIL::StateObjectFlags::AllowStateObjectAdditions:
     return "STATE_OBJECT_FLAG_ALLOW_STATE_OBJECT_ADDITIONS";
+  case DXIL::StateObjectFlags::ValidMask_1_4:
+  case DXIL::StateObjectFlags::ValidMask:
+    break;
   }
   return "<invalid StateObjectFlag>";
 }
@@ -676,6 +681,10 @@ static const char *FlagToString(DXIL::RaytracingPipelineFlags Flag) {
     return "RAYTRACING_PIPELINE_FLAG_ALLOW_OPACITY_MICROMAPS";
   case DXIL::RaytracingPipelineFlags::AllowClusteredGeometry:
     return "RAYTRACING_PIPELINE_FLAG_ALLOW_CLUSTERED_GEOMETRY";
+  case DXIL::RaytracingPipelineFlags::ValidMask_1_8:
+  case DXIL::RaytracingPipelineFlags::ValidMask_1_9:
+  case DXIL::RaytracingPipelineFlags::ValidMask:
+    break;
   }
   return "<invalid RaytracingPipelineFlags>";
 }
@@ -686,6 +695,8 @@ static const char *HitGroupTypeToString(DXIL::HitGroupType type) {
     return "Triangle";
   case DXIL::HitGroupType::ProceduralPrimitive:
     return "ProceduralPrimitive";
+  case DXIL::HitGroupType::LastEntry:
+    break;
   }
   return "<invalid HitGroupType>";
 }
@@ -818,6 +829,8 @@ void PrintSubobjects(const DxilSubobjects &subobjects, raw_string_ostream &OS,
       PrintFlags<DXIL::RaytracingPipelineFlags>(OS, Flags);
       break;
     }
+    case DXIL::SubobjectKind::NumKinds:
+      break;
     }
     OS << " };\n";
   }

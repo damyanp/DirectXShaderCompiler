@@ -3439,6 +3439,8 @@ static LinkageInfo computeLinkageInfo(const Type *T) {
     return computeLinkageInfo(cast<ObjCObjectPointerType>(T)->getPointeeType());
   case Type::Atomic:
     return computeLinkageInfo(cast<AtomicType>(T)->getValueType());
+  case Type::AttributedLinAlgMatrix:
+    break;
   }
 
   llvm_unreachable("unhandled type class");

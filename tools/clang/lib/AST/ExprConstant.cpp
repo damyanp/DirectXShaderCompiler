@@ -7837,6 +7837,8 @@ bool IntExprEvaluator::VisitCastExpr(const CastExpr *E) {
     return false;
     // HLSL Change Ends
   }
+  default:
+    break;
   }
 
   llvm_unreachable("unknown cast resulting in integral value");
@@ -8315,6 +8317,8 @@ bool ComplexExprEvaluator::VisitCastExpr(const CastExpr *E) {
            HandleIntToFloatCast(Info, E, From, Result.IntImag,
                                 To, Result.FloatImag);
   }
+  default:
+    break;
   }
 
   llvm_unreachable("unknown cast resulting in complex value");

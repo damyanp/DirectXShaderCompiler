@@ -148,6 +148,8 @@ public:
     case DXIL::ShaderKind::Invalid:
       assert(!"invalid shaderKind");
       break;
+    default:
+      break;
     }
     VERIFY_IS_TRUE(entry != nullptr && profile != nullptr);
     if (Major == 0) {

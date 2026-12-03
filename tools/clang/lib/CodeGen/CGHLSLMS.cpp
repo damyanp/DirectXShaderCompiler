@@ -1889,6 +1889,8 @@ void CGMSHLSLRuntime::AddHLSLFunctionInfo(Function *F, const FunctionDecl *FD) {
     case ShaderModel::Kind::Invalid:
       // Non-shader stage shadermodels don't have entry points.
       break;
+    default:
+      break;
     }
   }
 
@@ -2351,6 +2353,8 @@ void CGMSHLSLRuntime::AddHLSLFunctionInfo(Function *F, const FunctionDecl *FD) {
         funcProps->ShaderProps.Ray.paramSizeInBytes = size;
         break;
       }
+      default:
+        break;
       }
     }
     // Parse the function arguments and fill out the node i/o properties
@@ -2501,6 +2505,9 @@ void CGMSHLSLRuntime::AddHLSLFunctionInfo(Function *F, const FunctionDecl *FD) {
         Diags.Report(FD->getLocation(), DiagID);
         rayShaderHaveErrors = true;
       }
+      break;
+    default:
+      break;
     }
     if (bNeedsAttributes &&
         0 == funcProps->ShaderProps.Ray.attributeSizeInBytes) {
@@ -2772,6 +2779,8 @@ void CGMSHLSLRuntime::EmitHLSLFunctionProlog(Function *F,
           break;
         case DXIL::DefaultLinkage::Internal:
           F->setLinkage(GlobalValue::LinkageTypes::InternalLinkage);
+          break;
+        case DXIL::DefaultLinkage::External:
           break;
         }
       }

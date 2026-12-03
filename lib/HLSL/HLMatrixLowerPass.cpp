@@ -952,6 +952,8 @@ Value *HLMatrixLowerPass::lowerHLIntrinsic(CallInst *Call, IntrinsicOp Opcode) {
   case IntrinsicOp::IOP_determinant:
     return lowerHLDeterminantIntrinsic(
         Call->getArgOperand(HLOperandIndex::kUnaryOpSrc0Idx), Builder);
+  default:
+    break;
   }
 
   // Delegate to a lowered intrinsic call

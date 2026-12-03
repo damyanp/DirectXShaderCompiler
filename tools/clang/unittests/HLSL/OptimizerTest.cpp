@@ -518,6 +518,8 @@ void MyMiss(inout MyPayload payload)
     case hlsl::DXIL::SubobjectKind::HitGroup:
       VERIFY_ARE_EQUAL_STR(subObject.getName(), "MyHitGroup");
       break;
+    case hlsl::DXIL::SubobjectKind::RaytracingPipelineConfig1:
+    case hlsl::DXIL::SubobjectKind::NumKinds:
       break;
     }
   }

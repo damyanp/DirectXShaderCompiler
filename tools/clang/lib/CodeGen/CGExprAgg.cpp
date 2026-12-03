@@ -817,6 +817,8 @@ void AggExprEmitter::VisitCastExpr(CastExpr *E) {
   case CK_ZeroToOCLEvent:
   case CK_AddressSpaceConversion:
     llvm_unreachable("cast kind invalid for aggregate types");
+  default:
+    break;
   }
 }
 

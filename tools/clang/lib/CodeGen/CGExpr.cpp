@@ -3599,6 +3599,10 @@ LValue CodeGenFunction::EmitCastLValue(const CastExpr *E) {
   // HLSL Change Ends
   case CK_ZeroToOCLEvent:
     llvm_unreachable("NULL to OpenCL event lvalue cast is not valid");
+  case CK_Invalid:
+  case CK_VK_BufferPointerToIntegral:
+  case CK_VK_IntegralToBufferPointer:
+    break;
   }
 
   llvm_unreachable("Unhandled lvalue cast kind?");

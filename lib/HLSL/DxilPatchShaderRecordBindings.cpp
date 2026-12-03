@@ -312,6 +312,9 @@ unsigned int DxilPatchShaderRecordBindings::AddHandle(
     pSampler->SetSamplerKind(DxilSampler::SamplerKind::Default);
     pBaseHandle = pSampler.get();
     break;
+  case DXIL::ResourceClass::Invalid:
+    ThrowFailure();
+    llvm_unreachable("invalid resource class");
   }
 
   if (!type) {
@@ -360,6 +363,9 @@ unsigned int DxilPatchShaderRecordBindings::AddHandle(
   case DXIL::ResourceClass::Sampler:
     ID = DM.AddSampler(std::move(pSampler));
     break;
+  case DXIL::ResourceClass::Invalid:
+    ThrowFailure();
+    llvm_unreachable("invalid resource class");
   }
 
   assert(ID == resourceHandle);
@@ -592,6 +598,9 @@ void DxilPatchShaderRecordBindings::AddInputBinding(Module &M) {
     bufferRegister = FallbackLayerCallableShaderRecordByteAddressBufferRegister;
     bufferName = "\01?CallableShaderTable@@3UByteAddressBuffer@@A";
     break;
+  default:
+    ThrowFailure();
+    llvm_unreachable("invalid shader kind");
   }
   unsigned int ShaderRecordID = AddSRVRawBuffer(
       M, bufferRegister, FallbackLayerRegisterSpace, bufferName);
@@ -828,6 +837,8 @@ bool DxilPatchShaderRecordBindings::GetHandleInfo(
       }
       break;
     }
+    case DXIL::ResourceClass::Invalid:
+      break;
     }
   }
 

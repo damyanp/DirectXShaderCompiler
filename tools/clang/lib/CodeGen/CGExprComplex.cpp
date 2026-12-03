@@ -514,6 +514,10 @@ ComplexPairTy ComplexExprEmitter::EmitCast(CastKind CK, Expr *Op,
   case CK_IntegralComplexCast:
   case CK_IntegralComplexToFloatingComplex:
     return EmitComplexToComplexCast(Visit(Op), Op->getType(), DestTy);
+  case CK_Invalid:
+  case CK_VK_BufferPointerToIntegral:
+  case CK_VK_IntegralToBufferPointer:
+    break;
   }
 
   llvm_unreachable("unknown cast resulting in complex value");

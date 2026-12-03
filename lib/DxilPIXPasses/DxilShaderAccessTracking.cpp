@@ -295,6 +295,11 @@ static char EncodeRegisterType(RegisterType r) {
     return 'M';
   case RegisterType::Invalid:
     return 'I';
+  case RegisterType::RTV:
+  case RegisterType::DSV:
+  case RegisterType::SOV:
+  case RegisterType::Terminator:
+    break;
   }
   return '.';
 }
@@ -740,6 +745,8 @@ DxilShaderAccessTracking::GetResourceFromHandle(Value *resHandle,
       case DXIL::ResourceClass::Sampler:
         resource = &DM.GetSampler(rangeId);
         registerType = RegisterType::Sampler;
+        break;
+      case DXIL::ResourceClass::Invalid:
         break;
       }
       if (resource != nullptr) {

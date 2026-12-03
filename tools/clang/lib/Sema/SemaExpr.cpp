@@ -13411,6 +13411,8 @@ bool Sema::tryCaptureVariable(
         case Type::Atomic:
           QTy = cast<AtomicType>(Ty)->getValueType();
           break;
+        case Type::AttributedLinAlgMatrix:
+          break;
         }
       } while (!QTy.isNull() && QTy->isVariablyModifiedType());
     }

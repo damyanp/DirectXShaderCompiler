@@ -1437,6 +1437,8 @@ HRESULT CShaderReflectionType::Initialize(
       cbRowStride = 32;
     m_SizeInCBuffer = cbRowStride * (cbRows - 1) + cbCompSize * cbCols;
     break;
+  default:
+    break;
   }
 
   m_Desc.Name = m_Name.c_str();
@@ -2979,6 +2981,9 @@ void DxilLibraryReflection::AddResourceDependencies() {
         LLVM_FALLTHROUGH;
       case DXIL::ResourceClass::UAV:
         UAVsStart = i;
+        break;
+      case DXIL::ResourceClass::CBuffer:
+      case DXIL::ResourceClass::Invalid:
         break;
       }
     }
